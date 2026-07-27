@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Optimiza la pantalla para que se vea perfecta en cualquier celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora Alii a USD</title>
+    <style>
+        /* Estilos base enfocados en dispositivos móviles */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body { background-color: #f7f9fc; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        
+        /* Contenedor principal adaptable */
+        .card { background: #ffffff; width: 100%; max-width: 400px; padding: 30px 24px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05); text-align: center; }
+        
+        /* Títulos e instrucciones */
+        h1 { font-size: 22px; color: #1a1a1a; margin-bottom: 8px; font-weight: 700; }
+        p { font-size: 14px; color: #666666; margin-bottom: 24px; }
+        
+        /* Campo de texto optimizado para dedos y teclado numérico */
+        .input-group { text-align: left; margin-bottom: 24px; }
+        label { font-size: 12px; font-weight: 600; color: #888888; text-transform: uppercase; letter-spacing: 0.5px; margin-left: 4px; }
+        input { width: 100%; padding: 16px; margin-top: 8px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 18px; color: #2d3748; background-color: #f8fafc; outline: none; transition: all 0.2s ease; }
+        input:focus { border-color: #7b2cbf; background-color: #ffffff; box-shadow: 0 0 0 3px rgba(123, 44, 191, 0.1); }
+        
+        /* Contenedor del resultado en tiempo real */
+        .result-box { background: #f3e8ff; padding: 20px; border-radius: 16px; border: 1px solid #e9d5ff; margin-top: 10px; }
+        .result-label { font-size: 13px; color: #6b21a8; font-weight: 600; margin-bottom: 4px; }
+        .result-value { font-size: 32px; font-weight: 800; color: #581c87; }
+        
+        /* Nota al pie informativa */
+        .footer-note { font-size: 11px; color: #a0aec0; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Calculadora Alii</h1>
+    <p>Convierte tus puntos acumulados a dólares al instante</p>
+    
+    <div class="input-group">
+        <label for="puntos">Introduce tus puntos</label>
+        <!-- 'inputmode="numeric"' y 'pattern' fuerzan al celular a abrir el teclado numérico directamente -->
+        <input type="text" id="puntos" inputmode="numeric" pattern="[0-9]*" placeholder="Ej. 1200000" oninput="calcularRealTime(this)">
+    </div>
+    
+    <div class="result-box">
+        <div class="result-label">Equivalencia Total</div>
+        <div class="result-value" id="totalUsd">$0.00 <span style="font-size: 18px; font-weight:600;">USD</span></div>
+    </div>
+    
+    <div class="footer-note">Tasa oficial: 600.000 puntos = $1.00 USD</div>
+</div>
+
+<script>
+function calcularRealTime(input) {
+    // 1. Limpiar el texto: permite que el usuario pegue números con puntos o comas sin romper la app
+    let valorLimpio = input.value.replace(/\D/g, '');
+    
+    // 2. Aplicar formato visual con separadores de miles para que sea fácil leer números largos (Ej: 1.500.000)
+    if (valorLimpio !== '') {
+        input.value = Number(valorLimpio).toLocaleString('es-AR');
+    } else {
+        input.value = '';
+    }
+    
+    // 3. Realizar el cálculo matemático en tiempo real
+    const puntos = parseFloat(valorLimpio) || 0;
+    const tasaConversion = 600000;
+    const resultadoDolares = puntos / tasaConversion;
+    
+    // 4. Mostrar el resultado formateado a dos decimales en pantalla
+    document.getElementById('totalUsd').innerHTML = $${resultadoDolares.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} <span style="font-size: 18px; font-weight:600;">USD</span>;
+}
+</script>
+
+</body>
+</html>
